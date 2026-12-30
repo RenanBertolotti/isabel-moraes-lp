@@ -93,7 +93,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="editorial" id="curation">
+      <section className="editorial">
         <div className="wrap editorial-grid">
           <div className="txt" data-reveal>
             <div className="label">Moissanites em tamanho maxi</div>

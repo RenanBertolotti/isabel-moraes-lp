@@ -399,6 +399,45 @@ footer .cols a:hover{color:var(--gold)}
   footer .fine{letter-spacing:.18em}
 }
 
+
+/* Página Curadoria */
+.about-hero{padding:110px 0 100px}
+.about-story{background:var(--white);padding:110px 0}
+.about-service{background:#000;color:var(--cream);padding:110px 0}
+.about-closing{padding:110px 0}
+.about-split{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-hero .label,.about-story .label,.about-closing .label{color:var(--gold-ink)}
+.about-service .sec-head .label{color:var(--gold)}
+.about-hero h1{font-size:72px;line-height:1.04;margin-top:24px}
+.about-split h2.serif{font-size:52px;line-height:1.08;margin-top:16px}
+.about-hero em,.about-split em{font-style:italic}
+.about-text p{font-size:16px;line-height:1.75;color:#4a423a;max-width:560px}
+.about-text p+p,.about-split h2.serif+p{margin-top:20px}
+.placeholder{background:#fff8e6;color:#5a3d00;border:1px dashed #8a6a2f;padding:2px 6px;font-weight:400}
+.about-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;list-style:none}
+.about-steps li{border-top:1px solid rgba(184,151,95,.5);padding-top:24px}
+.about-steps .n{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:28px;color:var(--gold)}
+.about-steps h3{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:30px;line-height:1.1;margin:8px 0 14px}
+.about-steps p{font-size:14px;line-height:1.7;color:#e6dccd}
+.about-photo{justify-self:center;width:100%;max-width:440px;padding:12px;background:#f7f1e8;border:1px solid rgba(184,151,95,.75);box-shadow:0 16px 40px rgba(92,70,45,.12)}
+.about-photo img{display:block;width:100%;height:auto}
+.about-closing .ctas{display:flex;flex-wrap:wrap;gap:18px;margin-top:40px}
+@media (max-width:1199px){
+  .about-split{gap:48px}
+  .about-hero h1{font-size:56px}
+  .about-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:899px){
+  .about-split{grid-template-columns:1fr;gap:32px}
+  .about-hero,.about-story,.about-service,.about-closing{padding:64px 0}
+}
+@media (max-width:639px){
+  .about-hero h1{font-size:44px}
+  .about-split h2.serif{font-size:38px}
+  .about-text p{font-size:15px}
+  .about-steps{grid-template-columns:1fr;gap:32px}
+  .about-closing .ctas{flex-direction:column}
+}
 }
 
 @layer components {

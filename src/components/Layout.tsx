@@ -10,16 +10,11 @@ const navClass = ({ isActive }: { isActive: boolean }) => (isActive ? 'on' : und
 
 export function Layout() {
   const { pathname, key, state } = useLocation()
-  const navigation = state as { section?: string; keepScroll?: boolean } | null
-  const section = navigation?.section
-  const keepScroll = navigation?.keepScroll
+  const keepScroll = (state as { keepScroll?: boolean } | null)?.keepScroll
 
   useEffect(() => {
-    if (keepScroll) return
-    const target = section ? document.getElementById(section) : null
-    if (target) target.scrollIntoView()
-    else window.scrollTo(0, 0)
-  }, [pathname, key, section, keepScroll])
+    if (!keepScroll) window.scrollTo(0, 0)
+  }, [pathname, key, keepScroll])
 
   return (
     <>
@@ -38,7 +33,7 @@ export function Layout() {
           <nav className="menu" aria-label="Principal">
             <NavLink to="/" end className={navClass}>Início</NavLink>
             <NavLink to="/catalogo" className={navClass}>Catálogo</NavLink>
-            <Link to="/" state={{ section: 'curation' }}>Curadoria</Link>
+            <NavLink to="/curadoria" className={navClass}>Curadoria</NavLink>
             <WhatsAppLink message={GENERAL_MESSAGE} className={buttonVariants({ variant: 'dark' })}>WhatsApp</WhatsAppLink>
           </nav>
         </div>

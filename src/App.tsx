@@ -4,6 +4,7 @@ import { Layout } from '@/components/Layout'
 import { HomePage } from '@/pages/HomePage'
 
 const CatalogPage = lazy(() => import('@/pages/CatalogPage'))
+const CurationPage = lazy(() => import('@/pages/CurationPage'))
 
 export default function App() {
   return (
@@ -17,6 +18,14 @@ export default function App() {
             element={
               <Suspense fallback={<p className="empty" role="status">Carregando catálogo…</p>}>
                 <CatalogPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="curadoria"
+            element={
+              <Suspense fallback={<p className="empty" role="status">Carregando…</p>}>
+                <CurationPage />
               </Suspense>
             }
           />

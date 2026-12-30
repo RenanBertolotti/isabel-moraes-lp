@@ -121,19 +121,22 @@
       .hero .deco{animation:orbit linear both;animation-timeline:--hero;animation-range:contain 0% contain 100%}
     }
     @media (max-width:899px){
-      /* Celular: a moldura abre até ocupar a tela inteira e a frase acende sobre a foto. */
+      /* Celular: a moldura abre até ocupar a tela inteira e a frase acende sobre a foto.
+         Cenas presas curtas (menos de uma tela de rolagem), senão parece que a página travou. */
+      .promo{height:180vh}
       .hero{--scene:--reel}
       .hero .copy{padding-left:var(--gutter);padding-right:var(--gutter);padding-bottom:0}
       .hero>.stage>.deco{display:none}
-      .hero .reel{display:block;height:280vh;view-timeline-name:--reel}
+      .hero .reel{display:block;height:160vh;view-timeline-name:--reel}
       .hero .reel-stage{display:block;position:sticky;top:0;height:100svh;overflow:clip}
       .hero .photo{position:absolute;inset:0;width:auto;margin:0}
       .hero .photo figure.frame{height:100%;padding:0;border:0;box-shadow:none;background:none}
-      .hero .photo .window{height:100%;aspect-ratio:auto;animation:open linear both;animation-timeline:--reel;animation-range:entry 35% contain 24%}
-      .hero .photo .window::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 18%,rgba(20,14,9,.86) 72%);animation:veil linear both;animation-timeline:--reel;animation-range:contain 20% contain 42%}
-      .hero .photo img.model{height:100%;object-fit:cover;object-position:50% 20%;translate:none;transform-origin:50% 22%;--zoom:1.25;animation:unzoom linear both;animation-timeline:--reel;animation-range:entry 0% contain 60%}
+      .hero .photo .window{height:100%;aspect-ratio:auto;animation:open linear both;animation-timeline:--reel;animation-range:entry 30% entry 100%}
+      .hero .photo .window::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 18%,rgba(20,14,9,.86) 72%);animation:veil linear both;animation-timeline:--reel;animation-range:entry 80% contain 25%}
+      .hero .photo img.model{height:100%;object-fit:cover;object-position:50% 20%;translate:none;transform-origin:50% 22%;--zoom:1.25;animation:unzoom linear both;animation-timeline:--reel;animation-range:entry 0% contain 100%}
       .hero .photo .cap,.hero .photo .seal-float{display:none}
-      .hero .statement{left:var(--gutter);right:var(--gutter);bottom:7svh;font-size:clamp(28px,7.4vw,48px);color:var(--cream)}
+      .hero .statement{left:var(--gutter);right:var(--gutter);bottom:7svh;font-size:clamp(28px,7.4vw,48px);color:var(--cream);animation-range:entry 85% contain 15%}
+      .hero .statement span{animation-range:contain calc(8% + var(--i)*72%) contain calc(20% + var(--i)*72%)}
     }
     @media (min-width:1200px){
       .promo .inner{--dx:calc(50vw - (var(--gutter) + 430px)/2)}

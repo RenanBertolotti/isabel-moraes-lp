@@ -316,7 +316,7 @@ footer .cols a:hover{color:var(--gold)}
 @media (min-width:900px) and (max-width:1199px){
   .hero .photo img.model{right:-110px;height:1020px;top:-16px}
   .hero .btn.line:not(:hover){background:var(--cream)}
-  .hero .photo .seal-float{top:40px;left:auto;right:calc(100% - 32px)}
+  .hero .photo .seal-float{top:40px;left:auto;right:calc(100% - 32px);width:max-content;white-space:nowrap}
 }
 
 @media (max-width:899px){

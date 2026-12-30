@@ -42,6 +42,7 @@ header.top{background:var(--cream);border-bottom:1px solid rgba(184,151,95,.35)}
 .hero p.lead{margin-top:34px;font-size:16px;line-height:1.65;max-width:520px;color:#3a332c}
 .hero .ctas{display:flex;gap:18px;margin-top:48px}
 .hero .photo{position:relative;overflow:hidden;background:#e9dccb}
+.hero .photo figure.frame{display:contents}
 .hero .photo img{width:100%;height:100%;object-fit:cover;object-position:60% 40%;display:block}
 .hero .photo .cap{position:absolute;left:28px;bottom:28px;background:rgba(240,230,218,.92);padding:14px 20px;font-size:11px;letter-spacing:.3em;text-transform:uppercase}
 section.featured{background:var(--white);padding:110px 0 120px}
@@ -329,11 +330,13 @@ footer .cols a:hover{color:var(--gold)}
   .hero .deco-ring{width:420px;height:420px;right:-60px}
   .hero .deco-ring2{width:300px;height:300px;right:20px}
   .hero .deco-disc{width:340px;height:340px;right:0}
-  .hero .photo{height:560px}
-  /* Suaviza o topo cortado da foto, acima das sobrancelhas, e deixa o selo ao lado da modelo. */
-  .hero .photo{height:612px;overflow:hidden}
-  .hero .photo img.model{top:52px;right:-24px;margin-right:0;height:760px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 1%,rgba(0,0,0,.12) 3%,rgba(0,0,0,.38) 5.5%,rgba(0,0,0,.7) 8%,rgba(0,0,0,.92) 10.5%,#000 12%);mask-image:linear-gradient(to bottom,transparent 0,transparent 1%,rgba(0,0,0,.12) 3%,rgba(0,0,0,.38) 5.5%,rgba(0,0,0,.7) 8%,rgba(0,0,0,.92) 10.5%,#000 12%)}
-  .hero .photo .seal-float{top:0;left:clamp(20px,5vw,100px);right:auto}
+  /* Moldura opaca da foto da home, no mesmo estilo do catálogo. */
+  .hero .photo{height:auto;overflow:visible;width:min(420px,calc(100% - 72px));margin:48px auto}
+  .hero .photo figure.frame{display:block;margin:0;overflow:hidden;padding:12px;background:#f7f1e8;border:1px solid rgba(184,151,95,.75);box-shadow:0 16px 40px rgba(92,70,45,.12)}
+  .hero .photo img.model{position:relative;inset:auto;margin:0;width:100%;height:auto;aspect-ratio:1000/1778;object-fit:cover;background:#e9dccb;filter:none}
+  .hero .photo .seal-float{top:auto;bottom:100%;right:0;left:auto;white-space:nowrap}
+  .hero .photo .cap{position:static;justify-content:center;padding:12px 0 0;background:transparent;border:0}
+
   .cat-hero .hero-grid{grid-template-columns:1fr}
   .cat-hero .copy{padding:56px 0 32px}
   .cat-hero .deco{top:auto;bottom:20px}
@@ -362,8 +365,7 @@ footer .cols a:hover{color:var(--gold)}
   .btn{padding:0 22px;letter-spacing:.2em}
   .hero .ctas,.promo .ctas{flex-direction:column;align-items:stretch}
   .seal{letter-spacing:.18em;padding:8px 12px}
-  .hero .photo{height:532px}
-  .hero .photo img.model{top:52px;right:-28px;margin-right:0;height:728px}
+  .hero .photo{width:calc(100% - 48px)}
   .card .info{padding:22px 20px 24px}
   .card .pixline,.card .meta{flex-wrap:wrap;gap:4px 12px}
   .card .pixline .lbl,.card .code{letter-spacing:.14em}

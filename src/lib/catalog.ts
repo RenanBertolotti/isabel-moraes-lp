@@ -1,6 +1,23 @@
-import type { Category, Product } from '@/data/products'
+import { CATEGORIES, type Category, type Product } from '@/data/products'
 
 export const PAGE_SIZE = 16
+
+export const CATEGORY_PARAM = 'categoria'
+
+const CATEGORY_SLUG: Record<Category, string> = {
+  ring: 'aneis',
+  earring: 'brincos',
+  necklace: 'colares',
+  bracelet: 'pulseiras',
+}
+
+export function categoryFromParam(value: string | null): Category | null {
+  return CATEGORIES.find((category) => CATEGORY_SLUG[category] === value) ?? null
+}
+
+export function categorySearch(category: Category | null): Record<string, string> {
+  return category ? { [CATEGORY_PARAM]: CATEGORY_SLUG[category] } : {}
+}
 
 export function filterByCategory(items: readonly Product[], category: Category | null): readonly Product[] {
   return category === null ? items : items.filter((item) => item.category === category)

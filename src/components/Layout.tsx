@@ -10,13 +10,16 @@ const navClass = ({ isActive }: { isActive: boolean }) => (isActive ? 'on' : und
 
 export function Layout() {
   const { pathname, key, state } = useLocation()
-  const section = (state as { section?: string } | null)?.section
+  const navigation = state as { section?: string; keepScroll?: boolean } | null
+  const section = navigation?.section
+  const keepScroll = navigation?.keepScroll
 
   useEffect(() => {
+    if (keepScroll) return
     const target = section ? document.getElementById(section) : null
     if (target) target.scrollIntoView()
     else window.scrollTo(0, 0)
-  }, [pathname, key, section])
+  }, [pathname, key, section, keepScroll])
 
   return (
     <>

@@ -1,10 +1,10 @@
-import { useEffect } from 'react'
+import { useLayoutEffect } from 'react'
 
 const STAGGER_MS = 60
 const MAX_STAGGER_STEPS = 4
 
 export function useReveal() {
-  useEffect(() => {
+  useLayoutEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (motion.matches || typeof IntersectionObserver === 'undefined') return
 

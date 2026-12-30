@@ -399,16 +399,19 @@ footer .cols a:hover{color:var(--gold)}
   footer .fine{letter-spacing:.18em}
 }
 
+}
 
+@layer components {
 /* Movimento sutil */
 .menu a:not(.btn){position:relative}
 .menu a.on{box-shadow:none}
 .menu a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold-ink);transform:scaleX(0);transform-origin:left}
 .menu a.on::after,.menu a:not(.btn):hover::after,.menu a:not(.btn):focus-visible::after{transform:scaleX(1)}
 .card,.pcard{position:relative}
+a.card{cursor:pointer}
 .card::after,.pcard::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;pointer-events:none}
-.card:hover::after,.pcard:hover::after,.pcard:focus-within::after{transform:scaleX(1)}
-.card:hover,.pcard:hover,.pcard:focus-within{box-shadow:0 14px 32px rgba(92,70,45,.14)}
+.card:hover::after,.card:focus-visible::after,.pcard:hover::after,.pcard:focus-within::after{transform:scaleX(1)}
+.card:hover,.card:focus-visible,.pcard:hover,.pcard:focus-within{box-shadow:0 14px 32px rgba(92,70,45,.14)}
 
 @media (prefers-reduced-motion: no-preference){
   :root{--ease-soft:cubic-bezier(0.22, 1, 0.36, 1)}
@@ -418,15 +421,19 @@ footer .cols a:hover{color:var(--gold)}
   .pagination .pg.nav:first-child:not(:disabled):hover svg,.pagination .pg.nav:first-child:focus-visible svg{transform:translateX(-3px)}
   .menu a:not(.btn)::after{transition:transform 350ms var(--ease-soft)}
 
-  .card,.pcard{transition:translate 400ms var(--ease-soft),box-shadow 400ms var(--ease-soft),opacity 500ms var(--ease-soft) var(--reveal-delay,0ms),transform 500ms var(--ease-soft) var(--reveal-delay,0ms)}
-  .card:hover,.pcard:hover,.pcard:focus-within{translate:0 -2px}
+  .card,.pcard{transition:translate 400ms var(--ease-soft),box-shadow 400ms var(--ease-soft)}
+  .card:hover,.card:focus-visible,.pcard:hover,.pcard:focus-within{translate:0 -2px}
   .card .ph img,.pcard .ph img{transition:transform 550ms var(--ease-soft)}
-  .card:hover .ph img,.pcard:hover .ph img,.pcard:focus-within .ph img{transform:scale(1.03)}
+  .card:hover .ph img,.card:focus-visible .ph img,.pcard:hover .ph img,.pcard:focus-within .ph img{transform:scale(1.03)}
   .card::after,.pcard::after{transition:transform 450ms var(--ease-soft)}
 
-  .js-reveal [data-reveal]{transition:opacity 500ms var(--ease-soft) var(--reveal-delay,0ms),transform 500ms var(--ease-soft) var(--reveal-delay,0ms)}
-  .js-reveal .card[data-reveal]{transition:translate 400ms var(--ease-soft),box-shadow 400ms var(--ease-soft),opacity 500ms var(--ease-soft) var(--reveal-delay,0ms),transform 500ms var(--ease-soft) var(--reveal-delay,0ms)}
-  .js-reveal [data-reveal]:not(.is-revealed):not(:focus-within){opacity:0;transform:translateY(12px)}
+  /* Opacidade quase zero evita diferença de rasterização do texto após a entrada. */
+  .js-reveal [data-reveal]:not(.is-revealed):not(:focus-within){opacity:.001}
+  .js-reveal [data-reveal].is-revealed{animation:reveal-in 500ms var(--ease-soft) var(--reveal-delay,0ms) backwards}
+  .js-reveal [data-reveal="hero"].is-revealed{animation-duration:650ms}
+  .js-reveal .photo[data-reveal="hero"].is-revealed{animation-name:reveal-photo}
+  @keyframes reveal-in{from{opacity:.001;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @keyframes reveal-photo{from{opacity:.001;transform:translateY(10px)}to{opacity:1;transform:none}}
 }
 
 @media (prefers-reduced-motion: reduce){

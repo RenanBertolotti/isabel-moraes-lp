@@ -1,7 +1,9 @@
 import { MessageCircle } from 'lucide-react'
+import { Link } from 'react-router'
 import { Badge } from '@/components/ui/badge'
 import { buttonVariants } from '@/components/ui/variants'
 import type { Category, Product } from '@/data/products'
+import { categorySearch } from '@/lib/catalog'
 import { formatCents, formatPrice, pixPriceCents } from '@/lib/money'
 import { productMessage } from '@/lib/whatsapp'
 import { WhatsAppLink } from './WhatsAppLink'
@@ -48,7 +50,11 @@ function ProductImage({ product }: { product: Product }) {
 
 export function FeaturedCard({ product }: { product: Product }) {
   return (
-    <article className="card" data-reveal>
+    <Link
+      to={{ pathname: '/catalogo', search: new URLSearchParams(categorySearch(product.category)).toString() }}
+      className="card"
+      data-reveal
+    >
       <div className="ph">
         {/* O design da home marca todas as peças em destaque como exclusivas. */}
         <Badge>Peça exclusiva</Badge>
@@ -57,8 +63,9 @@ export function FeaturedCard({ product }: { product: Product }) {
       <div className="info">
         <span className="cat">{CATEGORY_LABEL[product.category]} · Moissanite</span>
         <ProductDetails product={product} />
+        <span className="sr-only">Ver categoria no catálogo</span>
       </div>
-    </article>
+    </Link>
   )
 }
 

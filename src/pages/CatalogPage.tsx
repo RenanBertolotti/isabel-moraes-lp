@@ -1,12 +1,13 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { useLayoutEffect, useRef, useState } from 'react'
+import { useSearchParams } from 'react-router'
 import catalogModel from '@/assets/catalog-model.webp'
 import { CatalogCard } from '@/components/ProductCard'
 import { Button } from '@/components/ui/button'
 import { buttonVariants } from '@/components/ui/variants'
 import { WhatsAppLink } from '@/components/WhatsAppLink'
 import { CATEGORIES, products, type Category } from '@/data/products'
-import { filterByCategory, paginate } from '@/lib/catalog'
+import { CATEGORY_PARAM, categoryFromParam, categorySearch, filterByCategory, paginate } from '@/lib/catalog'
 import { useParallax } from '@/lib/useParallax'
 import { useReveal } from '@/lib/useReveal'
 import { GENERAL_MESSAGE } from '@/lib/whatsapp'
@@ -30,8 +31,10 @@ const FILTERS = [
 export default function CatalogPage() {
   useParallax()
   useReveal()
-  const [category, setCategory] = useState<Category | null>(null)
-  const [page, setPage] = useState(1)
+  const [searchParams, setSearchParams] = useSearchParams()
+  const category = categoryFromParam(searchParams.get(CATEGORY_PARAM))
+  const [paging, setPaging] = useState({ category, page: 1 })
+  const page = paging.category === category ? paging.page : 1
   const gridRef = useRef<HTMLDivElement>(null)
   const catalogRef = useRef<HTMLElement>(null)
   const result = paginate(filterByCategory(products, category), page)
@@ -52,11 +55,11 @@ export default function CatalogPage() {
   }, [view])
 
   const selectCategory = (next: Category | null) => {
-    setCategory(next)
-    setPage(1)
+    setPaging({ category: next, page: 1 })
+    setSearchParams(categorySearch(next), { replace: true, state: { keepScroll: true } })
   }
   const goToPage = (next: number) => {
-    setPage(next)
+    setPaging({ category, page: next })
     catalogRef.current?.scrollIntoView()
   }
 
@@ -68,7 +71,7 @@ export default function CatalogPage() {
         <div className="deco deco-ring2" data-parallax="0.16" />
         <div className="deco deco-line" data-parallax="-0.22" />
         <div className="wrap hero-grid">
-          <div className="copy" data-reveal>
+          <div className="copy" data-reveal="hero">
             <div className="px" data-parallax="-0.04">
               <div className="label">Catálogo exclusivo · Linha Moissanite</div>
               <h1 className="serif">Todas as peças exclusivas, <em>reunidas para você.</em></h1>
@@ -88,7 +91,7 @@ export default function CatalogPage() {
               </div>
             </div>
           </div>
-          <div className="photo">
+          <div className="photo" data-reveal="hero">
             <figure className="frame">
               <img className="model" src={catalogModel} alt="Modelo com colar e pulseira Moissanite" width={900} height={1193} fetchPriority="high" />
             </figure>

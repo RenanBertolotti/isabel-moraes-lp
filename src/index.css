@@ -263,6 +263,7 @@ footer .fine{margin-top:48px;letter-spacing:.3em}
 .hero .photo .seal-float,.cat-hero .seal-float{box-shadow:none}
 
 /* Ajustes para os componentes React */
+.pcard .pixline{margin-bottom:16px}
 .menu a.btn{height:44px;padding:0 24px}
 .promo .txt.wrap{width:auto;margin:0}
 .promo .body{margin-top:22px;font-size:16px;line-height:1.7;color:#e6dccd}
@@ -359,7 +360,6 @@ footer .cols a:hover{color:var(--gold)}
   .card .pixline .lbl,.card .code{letter-spacing:.14em}
   .card .pixline .val{font-size:22px;white-space:nowrap}
   .pcard h3{min-height:0}
-  .pcard .pixline{margin-bottom:16px}
   .cat-hero .photo{height:500px}
   .cat-hero .photo figure.frame{width:290px;height:440px;margin-right:-145px}
   .cat-hero .seal-float{margin-right:-145px}

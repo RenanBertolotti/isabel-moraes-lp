@@ -13,8 +13,8 @@ const CURATION = [
 
 const SERVICE = [
   { number: '01', title: 'Primeiro contato', text: 'Conversamos pelo WhatsApp. Antes de mostrar as peças, quero saber da ocasião, do seu estilo e das suas preferências.' },
-  { number: '02', title: 'Seleção sob medida', text: 'Separo uma seleção curta e personalizada, por fotos ou vídeo, e sugiro combinações com o que você já usa.' },
-  { number: '03', title: 'Hora marcada', text: 'Atendo com hora marcada, sem pressa, e explico com clareza materiais, medidas e cuidados.' },
+  { number: '02', title: 'Consultoria', text: 'Separo uma seleção curta e personalizada, por fotos ou vídeo, e sugiro combinações com o que você já usa.' },
+  { number: '03', title: 'Escolha', text: 'Atendo com hora marcada, sem pressa, e explico com clareza materiais, medidas e cuidados.' },
   { number: '04', title: 'Depois da escolha', text: 'Sigo por perto no pós-venda, com orientação de uso e de cuidado com a peça.' },
 ]
 

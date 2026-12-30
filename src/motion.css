@@ -122,12 +122,12 @@
     }
     @media (max-width:899px){
       /* Celular: a moldura abre até ocupar a tela inteira e a frase acende sobre a foto.
-         Cenas presas curtas (menos de uma tela de rolagem), senão parece que a página travou. */
-      .promo{height:180vh}
+         Cenas presas curtas (menos de meia tela de rolagem), senão parece que a página travou. */
+      .promo{height:140svh}
       .hero{--scene:--reel}
       .hero .copy{padding-left:var(--gutter);padding-right:var(--gutter);padding-bottom:0}
       .hero>.stage>.deco{display:none}
-      .hero .reel{display:block;height:160vh;view-timeline-name:--reel}
+      .hero .reel{display:block;height:130svh;view-timeline-name:--reel}
       .hero .reel-stage{display:block;position:sticky;top:0;height:100svh;overflow:clip}
       .hero .photo{position:absolute;inset:0;width:auto;margin:0}
       .hero .photo figure.frame{height:100%;padding:0;border:0;box-shadow:none;background:none}

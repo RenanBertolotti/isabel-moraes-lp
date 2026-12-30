@@ -286,6 +286,7 @@ footer .cols a:hover{color:var(--gold)}
 
 @media (min-width:1200px) and (max-width:1279px){
   .hero .photo img.model{height:1210px}
+  .hero .photo .seal-float{left:-90px}
 }
 
 @media (max-width:1199px){
@@ -315,6 +316,7 @@ footer .cols a:hover{color:var(--gold)}
 @media (min-width:900px) and (max-width:1199px){
   .hero .photo img.model{right:-110px;height:1020px;top:-16px}
   .hero .btn.line:not(:hover){background:var(--cream)}
+  .hero .photo .seal-float{top:40px;left:auto;right:calc(100% - 32px)}
 }
 
 @media (max-width:899px){
@@ -328,9 +330,10 @@ footer .cols a:hover{color:var(--gold)}
   .hero .deco-ring2{width:300px;height:300px;right:20px}
   .hero .deco-disc{width:340px;height:340px;right:0}
   .hero .photo{height:560px}
-  /* Recorta o topo cortado da foto da modelo, que no mobile fica dentro da área visível. */
-  .hero .photo{overflow:hidden}
-  .hero .photo img.model{top:-6px;right:-24px;margin-right:0;height:760px}
+  /* Suaviza o topo cortado da foto, acima das sobrancelhas, e deixa o selo ao lado da modelo. */
+  .hero .photo{height:612px;overflow:hidden}
+  .hero .photo img.model{top:52px;right:-24px;margin-right:0;height:760px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 1%,rgba(0,0,0,.12) 3%,rgba(0,0,0,.38) 5.5%,rgba(0,0,0,.7) 8%,rgba(0,0,0,.92) 10.5%,#000 12%);mask-image:linear-gradient(to bottom,transparent 0,transparent 1%,rgba(0,0,0,.12) 3%,rgba(0,0,0,.38) 5.5%,rgba(0,0,0,.7) 8%,rgba(0,0,0,.92) 10.5%,#000 12%)}
+  .hero .photo .seal-float{top:0;left:clamp(20px,5vw,100px);right:auto}
   .cat-hero .hero-grid{grid-template-columns:1fr}
   .cat-hero .copy{padding:56px 0 32px}
   .cat-hero .deco{top:auto;bottom:20px}
@@ -359,8 +362,8 @@ footer .cols a:hover{color:var(--gold)}
   .btn{padding:0 22px;letter-spacing:.2em}
   .hero .ctas,.promo .ctas{flex-direction:column;align-items:stretch}
   .seal{letter-spacing:.18em;padding:8px 12px}
-  .hero .photo{height:480px}
-  .hero .photo img.model{top:-6px;right:-28px;margin-right:0;height:728px}
+  .hero .photo{height:532px}
+  .hero .photo img.model{top:52px;right:-28px;margin-right:0;height:728px}
   .card .info{padding:22px 20px 24px}
   .card .pixline,.card .meta{flex-wrap:wrap;gap:4px 12px}
   .card .pixline .lbl,.card .code{letter-spacing:.14em}

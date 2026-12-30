@@ -25,7 +25,7 @@ export function HomePage() {
     <>
       <section className="hero">
         <div className="copy" data-reveal="hero">
-          <div className="px" data-parallax="-0.04">
+          <div className="px" data-parallax="">
             <div className="label kicker">Joias exclusivas · Isabel Moraes</div>
             <h1 className="serif">Joias exclusivas e especiais, <em>escolhidas a dedo.</em></h1>
             <p className="lead">Escolhi cada joia desta seleção, uma a uma, pelo acabamento e pela presença. São peças especiais, para quem procura o que é raro encontrar.</p>
@@ -40,9 +40,9 @@ export function HomePage() {
             </div>
           </div>
         </div>
-        <div className="deco deco-disc" data-parallax="0.06" />
-        <div className="deco deco-ring" data-parallax="-0.10" />
-        <div className="deco deco-ring2" data-parallax="0.16" />
+        <div className="deco deco-disc" data-parallax="" />
+        <div className="deco deco-ring" data-parallax="" />
+        <div className="deco deco-ring2" data-parallax="" />
         <div className="photo" data-reveal="hero">
           <img className="model" src={heroModel} alt="Modelo com joias Moissanite" width={1000} height={1778} fetchPriority="high" />
           <div className="seal-float">Poucas unidades</div>

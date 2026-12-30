@@ -66,12 +66,12 @@ export default function CatalogPage() {
   return (
     <>
       <section className="cat-hero">
-        <div className="deco deco-disc" data-parallax="0.06" />
-        <div className="deco deco-ring" data-parallax="-0.10" />
-        <div className="deco deco-ring2" data-parallax="0.16" />
+        <div className="deco deco-disc" data-parallax="" />
+        <div className="deco deco-ring" data-parallax="" />
+        <div className="deco deco-ring2" data-parallax="" />
         <div className="wrap hero-grid">
           <div className="copy" data-reveal="hero">
-            <div className="px" data-parallax="-0.04">
+            <div className="px" data-parallax="">
               <div className="label">Catálogo exclusivo · Linha Moissanite</div>
               <h1 className="serif">Todas as peças exclusivas, <em>reunidas para você.</em></h1>
               <p>Aqui estão as joias especiais que escolhi a dedo para esta seleção. Veja com calma, escolha uma categoria ou fale comigo sobre a peça que chamou sua atenção.</p>

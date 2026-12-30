@@ -12,6 +12,7 @@ const HERO_SPEED: Record<string, number> = {
 const MOBILE_QUERY = '(max-width: 899px)'
 const MOBILE_FACTOR = 0.5
 const SMOOTHING_MS = 90
+const FIRST_FRAME_MS = 1000 / 60
 const SETTLED_PX = 0.1
 
 export function heroProgress(scrollY: number, heroHeight: number): number {
@@ -37,7 +38,7 @@ export function useParallax() {
     const sectionLayers = layers.filter((layer) => !layer.closest(HERO_SELECTOR))
     let frame = 0
     let current = 0
-    let lastTime = 0
+    let lastTime: number | null = null
     let snap = true
 
     const updateSections = () => {
@@ -73,12 +74,14 @@ export function useParallax() {
         current = target
         snap = false
       } else {
-        current = smoothTowards(current, target, time - lastTime)
+        const dt = lastTime === null ? FIRST_FRAME_MS : time - lastTime
+        current = smoothTowards(current, target, dt)
       }
       lastTime = time
       if (Math.abs(target - current) < SETTLED_PX / Math.max(1, hero.offsetHeight)) current = target
       applyHero(current)
       if (current !== target) frame = requestAnimationFrame(tick)
+      else lastTime = null
     }
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(tick)
@@ -88,6 +91,7 @@ export function useParallax() {
       window.removeEventListener('resize', schedule)
       cancelAnimationFrame(frame)
       frame = 0
+      lastTime = null
       for (const layer of layers) layer.style.transform = ''
     }
     const sync = () => {

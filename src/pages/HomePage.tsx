@@ -43,10 +43,9 @@ export function HomePage() {
         <div className="deco deco-disc" data-parallax="0.06" />
         <div className="deco deco-ring" data-parallax="-0.10" />
         <div className="deco deco-ring2" data-parallax="0.16" />
-        <div className="deco deco-line" data-parallax="-0.22" />
         <div className="photo" data-reveal="hero">
-          <img className="model" data-parallax="0.14" src={heroModel} alt="Modelo com joias Moissanite" width={1000} height={1778} fetchPriority="high" />
-          <div className="seal-float" data-parallax="-0.05">Poucas unidades</div>
+          <img className="model" src={heroModel} alt="Modelo com joias Moissanite" width={1000} height={1778} fetchPriority="high" />
+          <div className="seal-float">Poucas unidades</div>
           <div className="cap">Linha Moissanite</div>
         </div>
       </section>

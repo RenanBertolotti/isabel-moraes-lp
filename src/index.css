@@ -158,7 +158,7 @@ footer .fine{margin-top:46px;padding-top:24px;border-top:1px solid rgba(184,151,
 .hero{position:relative;overflow:hidden;background:var(--cream);grid-template-columns:1fr 640px;min-height:820px}
 .hero .copy{position:relative;z-index:3}
 .hero .photo{position:relative;overflow:visible;background:transparent;z-index:2}
-.hero .photo img.model{position:absolute;right:0;top:-24px;bottom:auto;height:1080px;width:auto;max-width:none;object-fit:contain;object-position:100% 100%;filter:drop-shadow(-18px 26px 34px rgba(92,70,45,.16));will-change:transform}
+.hero .photo img.model{position:absolute;right:-18px;top:-24px;bottom:auto;height:1080px;width:auto;max-width:none;object-fit:contain;object-position:100% 100%;filter:drop-shadow(-18px 26px 34px rgba(92,70,45,.16));will-change:transform}
 .hero .deco{position:absolute;pointer-events:none;z-index:1;will-change:transform}
 .hero .deco-ring{width:640px;height:640px;border-radius:50%;border:1px solid rgba(184,151,95,.55);right:-40px;top:70px}
 .hero .deco-ring2{width:470px;height:470px;border-radius:50%;border:1px solid rgba(184,151,95,.28);right:120px;top:250px}
@@ -284,6 +284,10 @@ footer .cols a:hover{color:var(--gold)}
   .announce{padding:0 20px;text-align:center}
 }
 
+@media (min-width:1200px) and (max-width:1279px){
+  .hero .photo img.model{height:1210px}
+}
+
 @media (max-width:1199px){
   .announce{height:auto;min-height:46px;padding:12px 20px;flex-wrap:wrap;gap:8px 18px}
   .grid4{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -309,7 +313,7 @@ footer .cols a:hover{color:var(--gold)}
 }
 
 @media (min-width:900px) and (max-width:1199px){
-  .hero .photo img.model{right:-110px;height:900px;top:0}
+  .hero .photo img.model{right:-110px;height:1020px;top:-16px}
   .hero .btn.line:not(:hover){background:var(--cream)}
 }
 
@@ -324,7 +328,9 @@ footer .cols a:hover{color:var(--gold)}
   .hero .deco-ring2{width:300px;height:300px;right:20px}
   .hero .deco-disc{width:340px;height:340px;right:0}
   .hero .photo{height:560px}
-  .hero .photo img.model{top:0;right:50%;margin-right:-200px;height:720px}
+  /* Recorta o topo cortado da foto da modelo, que no mobile fica dentro da área visível. */
+  .hero .photo{overflow:hidden}
+  .hero .photo img.model{top:-6px;right:-24px;margin-right:0;height:760px}
   .cat-hero .hero-grid{grid-template-columns:1fr}
   .cat-hero .copy{padding:56px 0 32px}
   .cat-hero .deco{top:auto;bottom:20px}
@@ -354,7 +360,7 @@ footer .cols a:hover{color:var(--gold)}
   .hero .ctas,.promo .ctas{flex-direction:column;align-items:stretch}
   .seal{letter-spacing:.18em;padding:8px 12px}
   .hero .photo{height:480px}
-  .hero .photo img.model{right:0;margin-right:0;height:680px}
+  .hero .photo img.model{top:-6px;right:-28px;margin-right:0;height:728px}
   .card .info{padding:22px 20px 24px}
   .card .pixline,.card .meta{flex-wrap:wrap;gap:4px 12px}
   .card .pixline .lbl,.card .code{letter-spacing:.14em}

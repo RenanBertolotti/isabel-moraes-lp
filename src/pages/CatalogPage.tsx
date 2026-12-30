@@ -69,7 +69,6 @@ export default function CatalogPage() {
         <div className="deco deco-disc" data-parallax="0.06" />
         <div className="deco deco-ring" data-parallax="-0.10" />
         <div className="deco deco-ring2" data-parallax="0.16" />
-        <div className="deco deco-line" data-parallax="-0.22" />
         <div className="wrap hero-grid">
           <div className="copy" data-reveal="hero">
             <div className="px" data-parallax="-0.04">
@@ -95,7 +94,7 @@ export default function CatalogPage() {
             <figure className="frame">
               <img className="model" src={catalogModel} alt="Modelo com colar e pulseira Moissanite" width={900} height={1193} fetchPriority="high" />
             </figure>
-            <div className="seal-float" data-parallax="-0.05">Seleção limitada</div>
+            <div className="seal-float">Seleção limitada</div>
           </div>
         </div>
       </section>

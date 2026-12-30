@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import catalogModel from '@/assets/catalog-model.webp'
 import { CatalogCard } from '@/components/ProductCard'
 import { Button } from '@/components/ui/button'
@@ -8,6 +8,7 @@ import { WhatsAppLink } from '@/components/WhatsAppLink'
 import { CATEGORIES, products, type Category } from '@/data/products'
 import { filterByCategory, paginate } from '@/lib/catalog'
 import { useParallax } from '@/lib/useParallax'
+import { useReveal } from '@/lib/useReveal'
 import { GENERAL_MESSAGE } from '@/lib/whatsapp'
 
 const FILTER_LABEL: Record<Category, string> = {
@@ -28,10 +29,27 @@ const FILTERS = [
 
 export default function CatalogPage() {
   useParallax()
+  useReveal()
   const [category, setCategory] = useState<Category | null>(null)
   const [page, setPage] = useState(1)
+  const gridRef = useRef<HTMLDivElement>(null)
   const catalogRef = useRef<HTMLElement>(null)
   const result = paginate(filterByCategory(products, category), page)
+  const view = `${category}-${result.page}`
+  const previousView = useRef(view)
+
+  useLayoutEffect(() => {
+    if (previousView.current === view) return
+    previousView.current = view
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    gridRef.current?.animate(
+      [
+        { opacity: 0, transform: 'translateY(8px)' },
+        { opacity: 1, transform: 'none' },
+      ],
+      { duration: 400, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+    )
+  }, [view])
 
   const selectCategory = (next: Category | null) => {
     setCategory(next)
@@ -50,7 +68,7 @@ export default function CatalogPage() {
         <div className="deco deco-ring2" data-parallax="0.16" />
         <div className="deco deco-line" data-parallax="-0.22" />
         <div className="wrap hero-grid">
-          <div className="copy">
+          <div className="copy" data-reveal>
             <div className="px" data-parallax="-0.04">
               <div className="label">Catálogo exclusivo · Linha Moissanite</div>
               <h1 className="serif">Todas as peças exclusivas, <em>reunidas para você.</em></h1>
@@ -92,7 +110,7 @@ export default function CatalogPage() {
       <section className="catalog" ref={catalogRef}>
         <div className="wrap">
           <h2 className="sr-only">Peças do catálogo</h2>
-          <div className="toolbar">
+          <div className="toolbar" data-reveal>
             <span aria-live="polite">{result.total} {result.total === 1 ? 'peça' : 'peças'}</span>
             <span>Seleção limitada · 20% off no Pix</span>
           </div>
@@ -100,8 +118,10 @@ export default function CatalogPage() {
             <p className="empty">Nenhuma peça encontrada nesta categoria.</p>
           ) : (
             <>
-              <div className="grid4">
-                {result.items.map((product) => <CatalogCard key={product.image} product={product} />)}
+              <div data-reveal>
+                <div className="grid4" ref={gridRef}>
+                  {result.items.map((product) => <CatalogCard key={product.image} product={product} />)}
+                </div>
               </div>
               <nav className="pagination" aria-label="Paginação do catálogo">
                 <div className="pages">
@@ -134,7 +154,7 @@ export default function CatalogPage() {
       </section>
 
       <section className="assist">
-        <div className="wrap inner">
+        <div className="wrap inner" data-reveal>
           <div>
             <h2 className="serif">Procura uma peça especial para você?</h2>
             <p>Conte-me o que você busca. Eu apresento as peças exclusivas e os valores. Se preferir, separo algumas opções no seu estilo.</p>

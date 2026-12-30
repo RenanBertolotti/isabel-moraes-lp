@@ -48,7 +48,7 @@ function ProductImage({ product }: { product: Product }) {
 
 export function FeaturedCard({ product }: { product: Product }) {
   return (
-    <article className="card">
+    <article className="card" data-reveal>
       <div className="ph">
         {/* O design da home marca todas as peças em destaque como exclusivas. */}
         <Badge>Peça exclusiva</Badge>

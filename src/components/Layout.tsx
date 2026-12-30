@@ -45,7 +45,7 @@ export function Layout() {
       </main>
       <footer>
         <div className="wrap">
-          <div className="f">
+          <div className="f" data-reveal>
             <img src={logoGold} alt="Isabel Moraes" width={600} height={108} loading="lazy" />
             <nav className="cols" aria-label="Rodapé">
               <Link to="/">Início</Link>

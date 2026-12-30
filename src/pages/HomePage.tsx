@@ -9,6 +9,7 @@ import { buttonVariants } from '@/components/ui/variants'
 import { WhatsAppLink } from '@/components/WhatsAppLink'
 import { featuredProducts } from '@/data/products'
 import { useParallax } from '@/lib/useParallax'
+import { useReveal } from '@/lib/useReveal'
 import { GENERAL_MESSAGE, PIX_MESSAGE } from '@/lib/whatsapp'
 
 const VALUES = [
@@ -19,10 +20,11 @@ const VALUES = [
 
 export function HomePage() {
   useParallax()
+  useReveal()
   return (
     <>
       <section className="hero">
-        <div className="copy">
+        <div className="copy" data-reveal>
           <div className="px" data-parallax="-0.04">
             <div className="label kicker">Joias exclusivas · Isabel Moraes</div>
             <h1 className="serif">Joias exclusivas e especiais, <em>escolhidas a dedo.</em></h1>
@@ -51,7 +53,7 @@ export function HomePage() {
 
       <section className="featured">
         <div className="wrap">
-          <div className="sec-head">
+          <div className="sec-head" data-reveal>
             <div className="label">Seleção exclusiva</div>
             <h2 className="serif">Seis peças especiais, escolhidas a dedo</h2>
             <p>Anéis, brincos e colares da linha Moissanite que reuni nesta seleção. Mostro cada uma com código e valor, para você escolher com calma.</p>
@@ -59,7 +61,7 @@ export function HomePage() {
           <div className="grid3">
             {featuredProducts.map((product) => <FeaturedCard key={product.image} product={product} />)}
           </div>
-          <div className="scarcity">Poucas unidades · Seleção limitada · Enquanto durarem as peças desta seleção</div>
+          <div className="scarcity" data-reveal>Poucas unidades · Seleção limitada · Enquanto durarem as peças desta seleção</div>
         </div>
       </section>
 
@@ -73,11 +75,11 @@ export function HomePage() {
             <div className="badge" data-parallax="-0.05">Condição exclusiva · Seleção limitada</div>
           </div>
           <div className="wrap txt">
-            <div className="pct">
+            <div className="pct" data-reveal>
               <div className="big">20<span>%</span></div>
               <div className="off">off no Pix</div>
             </div>
-            <div>
+            <div data-reveal>
               <div className="label">Condição especial no Pix</div>
               <h2 className="serif">Uma condição especial, <em>à altura destas joias exclusivas.</em></h2>
               <p className="body">Reservei uma condição especial para esta seleção: 20% off no pagamento via Pix. Fale comigo no WhatsApp e eu apresento os detalhes.</p>
@@ -93,7 +95,7 @@ export function HomePage() {
 
       <section className="editorial" id="curation">
         <div className="wrap editorial-grid">
-          <div className="txt">
+          <div className="txt" data-reveal>
             <div className="label">Moissanites em tamanho maxi</div>
             <h2 className="serif">Peças de presença, <em>para momentos especiais.</em></h2>
             <p>Os tamanhos maxi destacam o brilho da peça. Escolhi estas peças para quem busca uma joia exclusiva, com presença e elegância.</p>
@@ -118,13 +120,13 @@ export function HomePage() {
 
       <section className="pillars">
         <div className="wrap">
-          <div className="sec-head">
+          <div className="sec-head" data-reveal>
             <div className="label">O que torna cada peça especial</div>
             <h2 className="serif">Exclusividade que se percebe no detalhe</h2>
           </div>
           <div className="row">
             {VALUES.map((value) => (
-              <div className="pillar" key={value.number}>
+              <div className="pillar" key={value.number} data-reveal>
                 <div className="n">{value.number}</div>
                 <h3>{value.title}</h3>
                 <p>{value.text}</p>

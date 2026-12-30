@@ -20,13 +20,13 @@ export function Layout() {
 
   return (
     <>
-      <div className="announce">
+      <aside className="announce" aria-label="Condição da seleção">
         <span>Seleção limitada</span>
         <i />
         <span><b>20% off no Pix</b></span>
         <i />
         <span>Condição válida enquanto durarem as peças desta seleção</span>
-      </div>
+      </aside>
       <header className="top">
         <div className="wrap nav">
           <Link to="/" aria-label="Isabel Moraes, página inicial">

@@ -307,6 +307,11 @@ footer .cols a:hover{color:var(--gold)}
   .pixbar .wrap{flex-wrap:wrap;gap:12px 24px;text-align:center}
 }
 
+@media (min-width:900px) and (max-width:1199px){
+  .hero .photo img.model{right:-110px;height:900px;top:0}
+  .hero .btn.line:not(:hover){background:var(--cream)}
+}
+
 @media (max-width:899px){
   header.top .nav{height:auto;flex-direction:column;gap:12px;padding:20px 0 16px}
   .menu{flex-wrap:wrap;justify-content:center;gap:4px 20px}

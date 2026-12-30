@@ -91,6 +91,7 @@ export default function CatalogPage() {
 
       <section className="catalog" ref={catalogRef}>
         <div className="wrap">
+          <h2 className="sr-only">Peças do catálogo</h2>
           <div className="toolbar">
             <span aria-live="polite">{result.total} {result.total === 1 ? 'peça' : 'peças'}</span>
             <span>Seleção limitada · 20% off no Pix</span>

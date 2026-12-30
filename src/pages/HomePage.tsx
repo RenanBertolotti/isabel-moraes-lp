@@ -8,7 +8,6 @@ import { Badge } from '@/components/ui/badge'
 import { buttonVariants } from '@/components/ui/variants'
 import { WhatsAppLink } from '@/components/WhatsAppLink'
 import { featuredProducts } from '@/data/products'
-import { useParallax } from '@/lib/useParallax'
 import { useReveal } from '@/lib/useReveal'
 import { GENERAL_MESSAGE, PIX_MESSAGE } from '@/lib/whatsapp'
 
@@ -19,13 +18,12 @@ const VALUES = [
 ]
 
 export function HomePage() {
-  useParallax()
   useReveal()
   return (
     <>
       <section className="hero">
         <div className="copy" data-reveal="hero">
-          <div className="px" data-parallax="">
+          <div>
             <div className="label kicker">Joias exclusivas · Isabel Moraes</div>
             <h1 className="serif">Joias exclusivas e especiais, <em>escolhidas a dedo.</em></h1>
             <p className="lead">Escolhi cada joia desta seleção, uma a uma, pelo acabamento e pela presença. São peças especiais, para quem procura o que é raro encontrar.</p>
@@ -40,12 +38,14 @@ export function HomePage() {
             </div>
           </div>
         </div>
-        <div className="deco deco-disc" data-parallax="" />
-        <div className="deco deco-ring" data-parallax="" />
-        <div className="deco deco-ring2" data-parallax="" />
+        <div className="deco deco-disc" />
+        <div className="deco deco-ring" />
+        <div className="deco deco-ring2" />
         <div className="photo" data-reveal="hero">
           <figure className="frame">
-            <img className="model" src={heroModel} alt="Modelo com joias Moissanite" width={1000} height={1778} fetchPriority="high" />
+            <div className="window">
+              <img className="model" src={heroModel} alt="Modelo com joias Moissanite" width={1000} height={1778} fetchPriority="high" />
+            </div>
             <div className="cap">Linha Moissanite</div>
           </figure>
           <div className="seal-float">Poucas unidades</div>
@@ -69,11 +69,11 @@ export function HomePage() {
       <section className="promo">
         <div className="inner">
           <div className="pic">
-            <div className="deco deco-disc" data-parallax="0.05" />
-            <div className="deco deco-ring" data-parallax="-0.09" />
-            <div className="deco deco-ring2" data-parallax="0.16" />
+            <div className="deco deco-disc" />
+            <div className="deco deco-ring" />
+            <div className="deco deco-ring2" />
             <img className="cut" src={promoHand} alt="Mão com joias Moissanite" width={800} height={1414} loading="lazy" />
-            <div className="badge" data-parallax="-0.05">Condição exclusiva · Seleção limitada</div>
+            <div className="badge">Condição exclusiva · Seleção limitada</div>
           </div>
           <div className="wrap txt">
             <div className="pct" data-reveal>
@@ -95,6 +95,7 @@ export function HomePage() {
       </section>
 
       <section className="editorial">
+        <div className="deco deco-ring" />
         <div className="wrap editorial-grid">
           <div className="txt" data-reveal>
             <div className="label">Moissanites em tamanho maxi</div>
@@ -105,16 +106,17 @@ export function HomePage() {
               <Badge variant="seal">Poucas unidades</Badge>
             </div>
           </div>
-          <figure className="cutfig colo">
-            <div className="deco deco-disc" data-parallax="0.05" />
-            <div className="deco deco-ring" data-parallax="-0.08" />
-            <img className="cut" data-parallax="0.14" src={editorialNeck} alt="Colar e brincos Moissanite" width={700} height={1050} loading="lazy" />
-            <figcaption data-parallax="-0.04">Colar e brincos Moissanite</figcaption>
+          <figure className="fig-neck">
+            <div className="window">
+              <img src={editorialNeck} alt="Colar e brincos Moissanite" width={700} height={1050} loading="lazy" />
+            </div>
+            <figcaption>Colar e brincos Moissanite</figcaption>
           </figure>
-          <figure className="cutfig anel">
-            <div className="deco deco-ring2" data-parallax="0.07" />
-            <img className="cut" data-parallax="-0.10" src={editorialRing} alt="Detalhe de anel Moissanite" width={760} height={717} loading="lazy" />
-            <figcaption data-parallax="0.04">Detalhe · Anel Moissanite</figcaption>
+          <figure className="fig-ring">
+            <div className="window">
+              <img src={editorialRing} alt="Detalhe de anel Moissanite" width={760} height={717} loading="lazy" />
+            </div>
+            <figcaption>Detalhe · Anel Moissanite</figcaption>
           </figure>
         </div>
       </section>

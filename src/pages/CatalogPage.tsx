@@ -8,7 +8,6 @@ import { buttonVariants } from '@/components/ui/variants'
 import { WhatsAppLink } from '@/components/WhatsAppLink'
 import { CATEGORIES, products, type Category } from '@/data/products'
 import { CATEGORY_PARAM, categoryFromParam, categorySearch, filterByCategory, paginate } from '@/lib/catalog'
-import { useParallax } from '@/lib/useParallax'
 import { useReveal } from '@/lib/useReveal'
 import { GENERAL_MESSAGE } from '@/lib/whatsapp'
 
@@ -29,7 +28,6 @@ const FILTERS = [
 ]
 
 export default function CatalogPage() {
-  useParallax()
   useReveal()
   const [searchParams, setSearchParams] = useSearchParams()
   const category = categoryFromParam(searchParams.get(CATEGORY_PARAM))
@@ -66,12 +64,12 @@ export default function CatalogPage() {
   return (
     <>
       <section className="cat-hero">
-        <div className="deco deco-disc" data-parallax="" />
-        <div className="deco deco-ring" data-parallax="" />
-        <div className="deco deco-ring2" data-parallax="" />
+        <div className="deco deco-disc" />
+        <div className="deco deco-ring" />
+        <div className="deco deco-ring2" />
         <div className="wrap hero-grid">
           <div className="copy" data-reveal="hero">
-            <div className="px" data-parallax="">
+            <div>
               <div className="label">Catálogo exclusivo · Linha Moissanite</div>
               <h1 className="serif">Todas as peças exclusivas, <em>reunidas para você.</em></h1>
               <p>Aqui estão as joias especiais que escolhi a dedo para esta seleção. Veja com calma, escolha uma categoria ou fale comigo sobre a peça que chamou sua atenção.</p>
@@ -92,7 +90,9 @@ export default function CatalogPage() {
           </div>
           <div className="photo" data-reveal="hero">
             <figure className="frame">
-              <img className="model" src={catalogModel} alt="Modelo com colar e pulseira Moissanite" width={900} height={1193} fetchPriority="high" />
+              <div className="window">
+                <img className="model" src={catalogModel} alt="Modelo com colar e pulseira Moissanite" width={900} height={1193} fetchPriority="high" />
+              </div>
             </figure>
             <div className="seal-float">Seleção limitada</div>
           </div>

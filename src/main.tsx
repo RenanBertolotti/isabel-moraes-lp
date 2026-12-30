@@ -9,7 +9,9 @@ import '@fontsource/cormorant-garamond/latin-400.css'
 import '@fontsource/cormorant-garamond/latin-400-italic.css'
 import '@fontsource/cormorant-garamond/latin-500.css'
 import '@fontsource/cormorant-garamond/latin-500-italic.css'
+import 'lenis/dist/lenis.css'
 import './index.css'
+import './motion.css'
 import App from './App.tsx'
 
 createRoot(document.getElementById('root')!).render(

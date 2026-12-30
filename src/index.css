@@ -485,42 +485,6 @@ footer .cols a:hover{color:var(--gold)}
 }
 
 @layer components {
-/*
-  Parallax preso à rolagem pelo próprio navegador (scroll-driven animations), sem JavaScript.
-  Quanto mais ao fundo, mais a camada desce; textos, selos e legendas ficam parados.
-  .window é a janela da moldura: a foto é maior que ela e desliza por dentro.
-  Sem suporte ou com movimento reduzido, as camadas ficam paradas e a foto no meio do curso.
-*/
-/* min-height:0 impede que a foto, maior que a janela, estique a moldura. */
-.window{position:relative;min-height:0;overflow:clip;background:#e9dccb}
-.window img{display:block;translate:0 calc((var(--from,0px) + var(--to,0px))/2)}
-.hero .deco,.cat-hero .deco{--from:0px}
-.hero .deco-disc,.cat-hero .deco-disc{--to:140px}
-.hero .deco-ring,.cat-hero .deco-ring{--to:96px}
-.hero .deco-ring2,.cat-hero .deco-ring2{--to:60px}
-.promo .deco-disc{--from:-70px;--to:70px}
-.promo .deco-ring{--from:-48px;--to:48px}
-.promo .deco-ring2{--from:-28px;--to:28px}
-.promo img.cut{--from:36px;--to:-36px}
-.editorial .deco-ring{--from:-80px;--to:80px}
-@media (max-width:899px){.hero,.cat-hero,.promo,.editorial{--strength:.5}}
-@media (prefers-reduced-motion: no-preference){
-  @supports (animation-timeline:view()){
-    .hero,.cat-hero,.promo,.editorial{view-timeline-name:--section}
-    .window{view-timeline-name:--window}
-    .hero .deco,.cat-hero .deco,.promo .deco,.promo img.cut,.editorial .deco{animation-name:drift;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:--section}
-    /* O topo da página já começa visível: o movimento só parte quando ele sai da tela. */
-    .hero .deco,.cat-hero .deco{animation-range:exit-crossing 0% exit-crossing 100%}
-    .window img{animation-name:slide;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:--window}
-  }
-  @keyframes drift{from{translate:0 calc(var(--from)*var(--strength,1))}to{translate:0 calc(var(--to)*var(--strength,1))}}
-  @keyframes slide{from{translate:0 var(--from)}to{translate:0 var(--to)}}
-}
-@media (min-width:900px){
-  /* No desktop a foto da home é recortada, sem janela: acompanha a seção. */
-  .hero .window img{translate:none;--from:0px;--to:36px;animation-timeline:--section;animation-range:exit-crossing 0% exit-crossing 100%}
-}
-
 /* Movimento sutil */
 .menu a:not(.btn){position:relative}
 .menu a.on{box-shadow:none}
@@ -551,6 +515,8 @@ a.card{cursor:pointer}
   .js-reveal [data-reveal].is-revealed{animation:reveal-in 500ms var(--ease-soft) var(--reveal-delay,0ms) backwards}
   .js-reveal [data-reveal="hero"].is-revealed{animation-duration:650ms}
   .js-reveal .photo[data-reveal="hero"].is-revealed{animation-name:reveal-photo}
+  /* Com cenas de rolagem, só a entrada do topo continua por tempo. */
+  @supports (animation-timeline:view()){.js-reveal [data-reveal]:not([data-reveal="hero"]):not(.is-revealed){opacity:1}}
   @keyframes reveal-in{from{opacity:.001;transform:translateY(12px)}to{opacity:1;transform:none}}
   @keyframes reveal-photo{from{opacity:.001;transform:translateY(10px)}to{opacity:1;transform:none}}
 }

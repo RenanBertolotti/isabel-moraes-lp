@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router'
 import editorialNeck from '@/assets/editorial-neck.webp'
 import editorialRing from '@/assets/editorial-ring.webp'
@@ -17,38 +18,51 @@ const VALUES = [
   { number: '03', title: 'Elegância atemporal', text: 'Joias especiais para usar por anos. São clássicos com um toque contemporâneo.' },
 ]
 
+const STATEMENT = 'Escolhi cada joia desta seleção, uma a uma, pelo acabamento e pela presença. São peças especiais, para quem procura o que é raro encontrar.'.split(' ')
+
 export function HomePage() {
   useReveal()
   return (
     <>
       <section className="hero">
-        <div className="copy" data-reveal="hero">
-          <div>
-            <div className="label kicker">Joias exclusivas · Isabel Moraes</div>
-            <h1 className="serif">Joias exclusivas e especiais, <em>escolhidas a dedo.</em></h1>
-            <p className="lead">Escolhi cada joia desta seleção, uma a uma, pelo acabamento e pela presença. São peças especiais, para quem procura o que é raro encontrar.</p>
-            <div className="seals">
-              <Badge variant="seal">Peças exclusivas</Badge>
-              <Badge variant="seal">Seleção limitada</Badge>
-              <Badge variant="seal">20% off no Pix</Badge>
-            </div>
-            <div className="ctas">
-              <Link to="/catalogo" className={buttonVariants({ variant: 'dark' })}>Ver o catálogo</Link>
-              <WhatsAppLink message={GENERAL_MESSAGE} className={buttonVariants({ variant: 'line' })}>Falar no WhatsApp</WhatsAppLink>
+        <div className="stage">
+          <div className="copy" data-reveal="hero">
+            <div>
+              <div className="label kicker">Joias exclusivas · Isabel Moraes</div>
+              <h1 className="serif">Joias exclusivas e especiais, <em>escolhidas a dedo.</em></h1>
+              <div className="seals">
+                <Badge variant="seal">Peças exclusivas</Badge>
+                <Badge variant="seal">Seleção limitada</Badge>
+                <Badge variant="seal">20% off no Pix</Badge>
+              </div>
+              <div className="ctas">
+                <Link to="/catalogo" className={buttonVariants({ variant: 'dark' })}>Ver o catálogo</Link>
+                <WhatsAppLink message={GENERAL_MESSAGE} className={buttonVariants({ variant: 'line' })}>Falar no WhatsApp</WhatsAppLink>
+              </div>
             </div>
           </div>
-        </div>
-        <div className="deco deco-disc" />
-        <div className="deco deco-ring" />
-        <div className="deco deco-ring2" />
-        <div className="photo" data-reveal="hero">
-          <figure className="frame">
-            <div className="window">
-              <img className="model" src={heroModel} alt="Modelo com joias Moissanite" width={1000} height={1778} fetchPriority="high" />
+          <div className="deco deco-disc" />
+          <div className="deco deco-ring" />
+          <div className="deco deco-ring2" />
+          <div className="reel">
+            <div className="reel-stage">
+              <div className="photo" data-reveal="hero">
+                <figure className="frame">
+                  <div className="window">
+                    <img className="model" src={heroModel} alt="Modelo com joias Moissanite" width={1000} height={1778} fetchPriority="high" />
+                  </div>
+                  <div className="cap">Linha Moissanite</div>
+                </figure>
+                <div className="seal-float">Poucas unidades</div>
+              </div>
+              {/* --i é a posição da palavra na frase (0 a 1): define quando ela acende na rolagem. */}
+              <p className="statement">
+                {STATEMENT.map((word, index) => (
+                  <span key={index} style={{ '--i': index / STATEMENT.length } as CSSProperties}>{word} </span>
+                ))}
+              </p>
             </div>
-            <div className="cap">Linha Moissanite</div>
-          </figure>
-          <div className="seal-float">Poucas unidades</div>
+          </div>
         </div>
       </section>
 
@@ -68,6 +82,7 @@ export function HomePage() {
 
       <section className="promo">
         <div className="inner">
+          <div className="mega" aria-hidden>20%</div>
           <div className="pic">
             <div className="deco deco-disc" />
             <div className="deco deco-ring" />

@@ -1,4 +1,5 @@
-import { useEffect } from 'react'
+import Lenis from 'lenis'
+import { useEffect, useRef } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import logoBlack from '@/assets/logo-black.webp'
 import logoGold from '@/assets/logo-gold.webp'
@@ -12,8 +13,23 @@ export function Layout() {
   const { pathname, key, state } = useLocation()
   const keepScroll = (state as { keepScroll?: boolean } | null)?.keepScroll
 
+  const lenis = useRef<Lenis>(null)
+
+  // Suaviza os degraus da roda do mouse; no toque a rolagem continua a do aparelho.
   useEffect(() => {
-    if (!keepScroll) window.scrollTo(0, 0)
+    if (!window.matchMedia?.('(prefers-reduced-motion: no-preference)').matches) return
+    const instance = new Lenis({ autoRaf: true, lerp: 0.09 })
+    lenis.current = instance
+    return () => {
+      instance.destroy()
+      lenis.current = null
+    }
+  }, [])
+
+  useEffect(() => {
+    if (keepScroll) return
+    lenis.current?.scrollTo(0, { immediate: true, force: true })
+    window.scrollTo(0, 0)
   }, [pathname, key, keepScroll])
 
   return (
@@ -43,7 +59,7 @@ export function Layout() {
       </main>
       <footer>
         <div className="wrap">
-          <div className="f" data-reveal>
+          <div className="f">
             <img src={logoGold} alt="Isabel Moraes" width={600} height={108} loading="lazy" />
             <nav className="cols" aria-label="Rodapé">
               <Link to="/">Início</Link>

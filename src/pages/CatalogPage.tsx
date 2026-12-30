@@ -120,10 +120,8 @@ export default function CatalogPage() {
             <p className="empty">Nenhuma peça encontrada nesta categoria.</p>
           ) : (
             <>
-              <div data-reveal>
-                <div className="grid4" ref={gridRef}>
-                  {result.items.map((product) => <CatalogCard key={product.image} product={product} />)}
-                </div>
+              <div className="grid4" ref={gridRef}>
+                {result.items.map((product) => <CatalogCard key={product.image} product={product} />)}
               </div>
               <nav className="pagination" aria-label="Paginação do catálogo">
                 <div className="pages">
